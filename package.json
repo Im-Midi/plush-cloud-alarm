@@ -1,0 +1,20 @@
+{
+  "name": "plush-cloud-alarm",
+  "version": "1.0.0",
+  "description": "Tactile dual-screen alarm clock and daily habit companion built with vanilla JavaScript and Web Audio.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Im-Midi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Im-Midi/plush-cloud-alarm.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "render:demo": "node scripts/render-demo-video.mjs"
+  }
+}

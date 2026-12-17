@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plush Alarm &amp; Today · 绒云闹钟</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="canvas-stage" id="studio-root">
+  <main class="phones-pair" id="workspace">
+    <!-- Alarm screen -->
+    <section class="phone-shell phone-alarm" id="pane-alarm" aria-label="Alarm Stage">
+      <div class="status-bar">
+        <span class="status-time" id="status-time-l">9:41</span>
+        <div class="status-icons" aria-hidden="true">
+          <span class="sig-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8.5px"></i><i style="height:10.5px"></i></span>
+          <svg class="wifi-ic" width="14" height="11" viewBox="0 0 16 12" fill="none"><path d="M1.2 4.1C5 0.9 11 0.9 14.8 4.1" stroke="#16161d" stroke-width="1.7" stroke-linecap="round"/><path d="M3.8 6.9C6.2 4.9 9.8 4.9 12.2 6.9" stroke="#16161d" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="10.1" r="1.4" fill="#16161d"/></svg>
+          <span class="batt"><i></i></span>
+        </div>
+      </div>
+
+      <div class="app-bar">
+        <button type="button" class="avatar-btn" id="btn-profile" title="Profile" aria-label="Profile">
+          <img src="./assets/avatar.png" alt="User avatar" draggable="false">
+        </button>
+        <div class="bar-right">
+          <div class="streak-pill" title="Streak">
+            <img src="./assets/flame.png" alt="" class="flame-ic" draggable="false">
+            <span id="streak-l">7</span>
+          </div>
+          <button type="button" class="bell-btn" id="btn-bell-l" title="试响闹钟 / Ring alarm" aria-label="Ring alarm">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#16161d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="bell-dot"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="alarm-stage" id="alarm-stage">
+        <div class="hero-zone">
+          <div class="aura-bg" aria-hidden="true">
+            <span class="spark sp-1"></span>
+            <span class="spark sp-2"></span>
+            <span class="spark sp-3"></span>
+            <span class="dot-sp dp-1"></span>
+            <span class="dot-sp dp-2"></span>
+          </div>
+
+          <div class="snooze-pill" id="snooze-pill">+5 min</div>
+          <div class="ring-banner" id="ring-banner">Pull to snooze</div>
+
+          <div class="hero-pair">
+            <div class="mascot-box" id="mascot-box" role="slider" tabindex="0" aria-label="Pull mascot down to snooze" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"></div>
+            <div class="clock-block">
+              <button type="button" class="clock-trigger" id="clock-edit-trigger" data-shared-id="alarm-editor" title="点击编辑闹钟时间与铃声">
+                <span class="clock-big" id="clock-big">6:30<small>AM</small></span>
+              </button>
+              <div class="clock-hint" id="clock-hint">Pull down to snooze</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-turnoff" id="btn-turnoff">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+              <span id="turnoff-lbl">Turn off</span>
+            </button>
+            <button type="button" class="btn-plus-circle" id="btn-new-alarm" data-shared-id="alarm-editor-plus" title="自定义闹钟" aria-label="Add alarm">+</button>
+          </div>
+        </div>
+
+        <div class="sheet" id="alarm-sheet">
+          <button type="button" class="grab-handle-btn" id="grab-handle-btn" aria-label="Toggle suggested alarms">
+            <span class="grab-bar"></span>
+          </button>
+
+          <div class="sheet-peek" id="sheet-peek" role="button" tabindex="0">
+            <div class="peek-copy" id="peek-copy">Pull up for<br>suggested alarms</div>
+            <div class="fan-stack" id="fan-stack" aria-hidden="true"></div>
+          </div>
+
+          <div class="sheet-content">
+            <div class="sheet-head-row">
+              <div>
+                <h2 class="sheet-title" id="sheet-title">Suggested alarms</h2>
+                <p class="sheet-sub" id="sheet-sub">Drag an illustration to a day, or tap +.</p>
+              </div>
+              <button type="button" class="sheet-close" id="btn-sheet-close" aria-label="Close sheet">✕</button>
+            </div>
+            <div class="sug-list" id="sug-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-bar" aria-hidden="true"></div>
+    </section>
+
+    <!-- Today dashboard -->
+    <section class="phone-shell phone-today" id="pane-today" aria-label="Today Dashboard">
+      <div class="status-bar">
+        <span class="status-time" id="status-time-r">9:41</span>
+        <div class="status-icons" aria-hidden="true">
+          <span class="sig-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8.5px"></i><i style="height:10.5px"></i></span>
+          <svg class="wifi-ic" width="14" height="11" viewBox="0 0 16 12" fill="none"><path d="M1.2 4.1C5 0.9 11 0.9 14.8 4.1" stroke="#16161d" stroke-width="1.7" stroke-linecap="round"/><path d="M3.8 6.9C6.2 4.9 9.8 4.9 12.2 6.9" stroke="#16161d" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="10.1" r="1.4" fill="#16161d"/></svg>
+          <span class="batt"><i></i></span>
+        </div>
+      </div>
+
+      <div class="app-bar">
+        <h1 class="today-title" id="today-title">Today</h1>
+        <div class="bar-right">
+          <div class="streak-pill" title="Streak">
+            <img src="./assets/flame.png" alt="" class="flame-ic" draggable="false">
+            <span id="streak-r">7</span>
+          </div>
+          <button type="button" class="bell-btn" id="btn-bell-r" title="试响闹钟 / Ring alarm" aria-label="Ring alarm">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#16161d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="bell-dot"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="today-body">
+        <div class="week-strip" id="week-strip" role="tablist" aria-label="Week days">
+          <span class="week-shared-pill" id="week-shared-pill" aria-hidden="true"></span>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card" id="card-water" data-shared-id="bento:water" role="button" tabindex="0" aria-label="Water tracker">
+            <div class="bento-top">
+              <div class="bento-hd"><span id="lbl-water">Water</span><span class="bento-arr" aria-hidden="true">↗</span></div>
+              <div class="bento-val" id="water-val">0.6 <small>L</small></div>
+            </div>
+            <div class="water-wave-wrap">
+              <svg id="water-wave-svg" viewBox="0 0 180 68" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 22 Q45 10 90 22 T180 20 L180 68 L0 68 Z" fill="#9bd7fc" opacity="0.72"/>
+                <path d="M0 28 Q45 38 90 26 T180 30 L180 68 L0 68 Z" fill="#4ab4fa"/>
+              </svg>
+              <button type="button" class="water-plus-btn" id="water-plus-btn" title="Add +0.2L" aria-label="Add 0.2L water">+</button>
+            </div>
+          </article>
+
+          <article class="bento-card" id="card-tasks" data-shared-id="bento:tasks" role="button" tabindex="0" aria-label="Tasks progress">
+            <div class="bento-hd"><span id="lbl-tasks">Tasks</span><span class="bento-arr" aria-hidden="true">↗</span></div>
+            <div class="gauge-box">
+              <svg width="118" height="104" viewBox="0 0 120 108" aria-hidden="true">
+                <path d="M 23 89 A 47 47 0 1 1 97 89" fill="none" stroke="#e6e8e9" stroke-width="8.5" stroke-linecap="round"/>
+                <path id="gauge-arc" d="M 23 89 A 47 47 0 1 1 97 89" fill="none" stroke="#16161d" stroke-width="8.5" stroke-linecap="round"/>
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-pct" id="gauge-pct">25%</div>
+                <div class="gauge-sub" id="gauge-sub">1 of 4</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card" id="card-sleep" data-shared-id="bento:sleep" role="button" tabindex="0" aria-label="Sleep summary">
+            <div>
+              <div class="bento-hd"><span id="lbl-sleep">Sleep</span><span class="bento-arr" aria-hidden="true">↗</span></div>
+              <div class="bento-val" id="sleep-val">7<small>h</small> 32<small>m</small></div>
+            </div>
+            <div class="sleep-bars" id="sleep-bars"></div>
+          </article>
+
+          <article class="bento-card" id="card-upnext" data-shared-id="bento:upnext" role="button" tabindex="0" aria-label="Up next task">
+            <div>
+              <div class="bento-hd"><span id="lbl-upnext">Up next</span><span class="bento-arr" aria-hidden="true">↗</span></div>
+              <div class="upnext-name" id="upnext-name">Morning walk</div>
+            </div>
+            <div class="upnext-icon" id="upnext-icon"></div>
+          </article>
+        </div>
+
+        <div class="tasks-bar">
+          <h2 class="tasks-title" id="lbl-mytasks">My tasks</h2>
+          <button type="button" class="hide-done-btn" id="btn-hide-done">Hide done</button>
+        </div>
+
+        <div class="task-list" id="task-list"></div>
+
+        <div class="bottom-dock">
+          <button type="button" class="fab-add" id="btn-fab-add" data-shared-id="task-creator" title="New task" aria-label="New task">+</button>
+          <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+            <span id="snack-msg">Moved to tomorrow</span>
+            <button type="button" class="snack-undo" id="btn-undo">Undo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-bar" aria-hidden="true"></div>
+    </section>
+  </main>
+</div>
+
+<div class="corner-dock" aria-label="Demo controls">
+  <button type="button" class="cd-btn pri" id="btn-demo-video" data-shared-id="demo-cinema" title="播放 60fps 全功能演示视频">🎬 演示视频</button>
+  <button type="button" class="cd-btn" id="btn-tour" title="自动演示核心交互">▶ 交互演示</button>
+  <button type="button" class="cd-btn" id="btn-test-ring" title="试响闹钟">🔔 试响</button>
+  <button type="button" class="cd-btn" id="btn-lang" title="切换中英文">中文</button>
+  <button type="button" class="cd-btn" id="btn-sound" aria-pressed="true" title="开关音效">🔊</button>
+  <button type="button" class="cd-btn" id="btn-reset" title="重置状态">↺</button>
+</div>
+
+<!-- Detail modal -->
+<div class="shared-backdrop" id="shared-backdrop" aria-hidden="true"></div>
+<div class="shared-stage" id="shared-stage" aria-hidden="true">
+  <div class="shared-flight-shell" id="shared-flight-shell" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="shared-flight-inner" id="shared-flight-inner"></div>
+  </div>
+</div>
+
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
